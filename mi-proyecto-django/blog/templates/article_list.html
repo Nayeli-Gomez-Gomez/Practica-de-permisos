@@ -1,0 +1,18 @@
+<h2>Artículos</h2>
+
+{% if perms.blog.add_article %}
+<a href="{% url 'article_create' %}">Nuevo</a>
+{% endif %}
+
+{% for article in articles %}
+<p>{{ article.title }} - {{ article.author.username }}</p>
+
+{% if perms.blog.delete_article %}
+<a href="{% url 'article_delete' article.pk %}">Eliminar</a>
+{% endif %}
+
+{% if perms.blog.publish_article %}
+<a href="{% url 'article_publish' article.pk %}">Publicar</a>
+{% endif %}
+
+{% endfor %}
